@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    Author: Aarti Saini
+    Date: 2025-11-09
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Tailwind colors (matching Task G CSS) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: "#273e73",
+            page: "#f6f8fb",
+            textmain: "#1f2937",
+            bordercol: "#d0d7e2",
+            altrow: "#eef3ff"
+          },
+          borderRadius: {
+            card: "8px"
+          }
+        }
+      }
+    }
+  </script>
+
+  <script src="index.js" defer></script>
+  <title>Task H — Tailwind Form & Table</title>
+</head>
+
+<body class="bg-page text-textmain min-h-screen">
+
+  <!-- HEADER -->
+  <header class="bg-brand text-white py-6 shadow">
+    <h1 class="text-center text-2xl font-semibold">Registration page</h1>
+    
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-5xl mx-auto px-4 py-8">
+
+    <!-- TOP GRID -->
+    <div class="grid md:grid-cols-2 gap-4">
+
+      <!-- STUDENT INFO CARD -->
+      <section class="bg-white border border-bordercol rounded-card p-4 shadow-sm">
+        <h2 class="text-lg font-semibold mb-2 text-brand">Information</h2>
+
+        <p class="mt-1"><span class="font-medium">Aarti Saini</span></p>
+        <p class="mt-1"><span class="font-medium">AITS25P-a</span></p>
+      </section>
+
+      <!-- FORM CARD -->
+      <section class="bg-white border border-bordercol rounded-card p-4 shadow-sm">
+        <h2 class="text-lg font-semibold mb-4 text-brand">Add Person</h2>
+
+        <form id="userForm" novalidate>
+          <input type="hidden" id="timestamp" name="timestamp">
+
+          <!-- Full Name -->
+          <div class="mb-4">
+            <label for="fullName" class="block font-medium mb-1">Full name</label>
+            <input
+              id="fullName"
+              type="text"
+              placeholder="First Last"
+              class="w-full border border-bordercol rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+            >
+            <small class="text-red-600 text-sm" id="err-fullName"></small>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-4">
+            <label for="email" class="block font-medium mb-1">Email</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="name@example.com"
+              class="w-full border border-bordercol rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+            >
+            <small class="text-red-600 text-sm" id="err-email"></small>
+          </div>
+
+          <!-- Phone -->
+          <div class="mb-4">
+            <label for="phone" class="block font-medium mb-1">Phone number</label>
+            <input
+              id="phone"
+              type="tel"
+              placeholder="+358 401234567"
+              class="w-full border border-bordercol rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+            >
+            <small class="text-gray-600 text-xs block">Finnish format (+358 or 0…)</small>
+            <small class="text-red-600 text-sm" id="err-phone"></small>
+          </div>
+
+          <!-- Birth -->
+          <div class="mb-4">
+            <label for="birth" class="block font-medium mb-1">Birth date</label>
+            <input
+              id="birth"
+              type="date"
+              class="w-full border border-bordercol rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+            >
+            <small class="text-red-600 text-sm" id="err-birth"></small>
+          </div>
+
+          <!-- Terms -->
+          <div class="mb-4 flex items-center gap-2">
+            <input
+              id="terms"
+              type="checkbox"
+              class="h-4 w-4 text-blue-600 border-slate-400"
+            >
+            <label for="terms" class="text-sm">I accept the terms</label>
+          </div>
+          <small class="text-red-600 text-sm" id="err-terms"></small>
+
+          <!-- BUTTONS -->
+          <div class="flex gap-3 mt-4">
+            <button
+              id="addRowBtn"
+              type="submit"
+              class="bg-brand text-white px-4 py-2 rounded-lg hover:bg-blue-900 transition"
+            >
+              Add row
+            </button>
+
+            <button
+              id="clearBtn"
+              type="reset"
+              class="border border-bordercol px-4 py-2 rounded-lg bg-white hover:bg-slate-100 transition"
+            >
+              Clear
+            </button>
+          </div>
+        </form>
+
+        <!-- Success message -->
+        <p id="successMsg" class="text-green-700 font-semibold mt-3 opacity-0 transition"></p>
+      </section>
+
+    </div>
+
+    <!-- TABLE WRAPPER -->
+    <div class="bg-white border border-bordercol rounded-card p-4 mt-8 shadow-sm overflow-x-auto">
+      <table class="w-full border-collapse text-sm min-w-[600px]" id="dataTable">
+        <thead>
+          <tr class="bg-brand text-white">
+            <th class="text-left py-2 px-3">Timestamp</th>
+            <th class="py-2 px-3 text-center">Full name</th>
+            <th class="py-2 px-3 text-center">Email</th>
+            <th class="py-2 px-3 text-center">Phone</th>
+            <th class="py-2 px-3 text-center">Birth date</th>
+            <th class="py-2 px-3 text-center">Terms</th>
+          </tr>
+        </thead>
+
+        <tbody class="[&>tr:nth-child(even)]:bg-altrow"></tbody>
+      </table>
+    </div>
+
+  </main>
+</body>
+</html>
