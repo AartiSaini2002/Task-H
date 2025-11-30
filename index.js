@@ -1,5 +1,5 @@
 // Task H – Tailwind JavaScript
-// Handles validation, error messages, and table row creation
+// Handles validation, error messages, age check, and table row creation
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("userForm");
@@ -23,30 +23,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const successMsg = document.getElementById("successMsg");
 
-  /** Clears all error messages */
+  /** Clear error messages */
   function clearErrors() {
-    Object.values(errors).forEach(err => {
-      err.textContent = "";
-    });
+    Object.values(errors).forEach(err => err.textContent = "");
     successMsg.textContent = "";
   }
 
-  /** Adds an error message under a form field */
+  /** Set error message */
   function setError(field, message) {
     errors[field].textContent = message;
   }
 
-  /** Validates full name (must contain at least two words) */
+  /** Validate full name: at least 2 words */
   function validateName(name) {
     return /^[A-Za-zÀ-ÖØ-öø-ÿ]+(?: [A-Za-zÀ-ÖØ-öø-ÿ]+)+$/.test(name);
   }
 
-  /** Validates Finnish-style phone numbers */
+  /** Validate email */
+  function validateEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  /** Validate Finnish phone */
   function validatePhone(number) {
     return /^(\+358|0)\s?\d{7,12}$/.test(number);
   }
 
-  /** Main form validation */
+  /** Calculate age to validate 18+ */
+  function calculateAge(dateString) {
+    const birth = new Date(dateString);
+    const today = new Date();
+
+    let age = today.getFullYear() - birth.getFullYear();
+    const m = today.getMonth() - birth.getMonth();
+
+    if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+      age--;
+    }
+    return age;
+  }
+
+  /** Main validation */
   function validateForm() {
     clearErrors();
     let valid = true;
@@ -64,6 +81,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!fields.email.value.trim()) {
       setError("email", "Email is required.");
       valid = false;
+    } else if (!validateEmail(fields.email.value.trim())) {
+      setError("email", "Enter a valid email address.");
+      valid = false;
     }
 
     // Phone
@@ -75,10 +95,16 @@ document.addEventListener("DOMContentLoaded", () => {
       valid = false;
     }
 
-    // Birthdate
+    // Birth date + age 18+
     if (!fields.birth.value) {
       setError("birth", "Birth date is required.");
       valid = false;
+    } else {
+      const age = calculateAge(fields.birth.value);
+      if (age < 18) {
+        setError("birth", "You must be at least 18 years old.");
+        valid = false;
+      }
     }
 
     // Terms
@@ -90,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return valid;
   }
 
-  /** Creates a new table row */
+  /** Add new row to the table */
   function addTableRow() {
     const timestamp = new Date().toLocaleString();
 
@@ -100,7 +126,8 @@ document.addEventListener("DOMContentLoaded", () => {
     row.innerHTML = `
       <td class="px-4 py-2">${timestamp}</td>
       <td class="px-4 py-2">${fields.fullName.value.trim()}</td>
-      <td class="px-4 py-2">${fields.email.value.trim()}</td>
+      <td class="px-4 py-2 whitespace-nowrap">${fields.email.value.trim()}</td>
+
       <td class="px-4 py-2">${fields.phone.value.trim()}</td>
       <td class="px-4 py-2">${fields.birth.value}</td>
       <td class="px-4 py-2">${fields.terms.checked ? "Yes" : "No"}</td>
@@ -108,8 +135,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     tableBody.appendChild(row);
   }
+row.innerHTML = `
+  <td class="px-4 py-2 whitespace-nowrap">${timestamp}</td>
+  <td class="px-4 py-2 whitespace-nowrap">${fields.fullName.value.trim()}</td>
+  <td class="px-4 py-2 whitespace-nowrap">${fields.email.value.trim()}</td>
+  <td class="px-4 py-2 whitespace-nowrap">${fields.phone.value.trim()}</td>
+  <td class="px-4 py-2 whitespace-nowrap">${fields.birth.value}</td>
+  <td class="px-4 py-2 whitespace-nowrap">${fields.terms.checked ? "Yes" : "No"}</td>
+`;
 
-  /** On form submit */
+  /** Handle submit */
   form.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -123,7 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
     form.reset();
   });
 
-  /** Clear button resets everything */
+  /** Clear button */
   form.addEventListener("reset", () => {
     clearErrors();
   });

@@ -151,16 +151,18 @@
 
     <!-- TABLE WRAPPER -->
     <div class="bg-white border border-bordercol rounded-card p-4 mt-8 shadow-sm overflow-x-auto">
-      <table class="w-full border-collapse text-sm min-w-[600px]" id="dataTable">
+      <table class="w-full table-fixed border-collapse text-sm min-w-[600px]" id="dataTable">
+
         <thead>
-          <tr class="bg-brand text-white">
-            <th class="text-left py-2 px-3">Timestamp</th>
-            <th class="py-2 px-3 text-center">Full name</th>
-            <th class="py-2 px-3 text-center">Email</th>
-            <th class="py-2 px-3 text-center">Phone</th>
-            <th class="py-2 px-3 text-center">Birth date</th>
-            <th class="py-2 px-3 text-center">Terms</th>
-          </tr>
+          
+  <tr class="bg-brand text-white">
+    <th class="w-32 text-left py-2 px-3">Timestamp</th>
+    <th class="w-32 py-2 px-3 text-center">Full name</th>
+    <th class="w-40 py-2 px-3 text-center">Email</th>
+    <th class="w-32 py-2 px-3 text-center">Phone</th>
+    <th class="w-28 py-2 px-3 text-center">Birth date</th>
+    <th class="w-20 py-2 px-3 text-center">Terms</th>
+  </tr>
         </thead>
 
         <tbody class="[&>tr:nth-child(even)]:bg-altrow"></tbody>
